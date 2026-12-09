@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY BIRTHDAY BOB 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff0f5;
+  color: #875b70;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+}
+
+h1 {
+  color: #c66f96;
+  font-size: clamp(27px, 6vw, 42px);
+}
+
+p {
+  line-height: 1.8;
+}
+
+.small-text {
+  font-size: 12px;
+  color: #b58a9d;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  background: #e99cba;
+  color: white;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 5px 12px #d58ca933;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: #fff;
+  color: #bd7193;
+  border: 1px solid #edc2d5;
+}
+
+input, select {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 1px solid #edc2d5;
+  color: #875b70;
+  background: white;
+  font-family: inherit;
+}
+
+/* WELCOME PAGE */
+
+.welcome-buttons {
+  margin-top: 20px;
+}
+
+#noBtn {
+  position: relative;
+}
+
+.speed-area {
+  margin-top: 35px;
+}
+
+#speedDescription {
+  font-size: 12px;
+  color: #b58a9d;
+  margin-top: 10px;
+}
+
+/* POPUP */
+
+#fahhhPopup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0008;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 360px;
+  background: white;
+  border-radius: 22px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px #0003;
+}
+
+.popup-box h2 {
+  color: #d66f9b;
+}
+
+/* LETTER PAGE */
+
+#letterPage {
+  gap: 5px;
+}
+
+.envelope-area {
+  margin: 30px auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.envelope {
+  position: relative;
+  width: 190px;
+  height: 125px;
+  background: #edabc5;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px #d58ca944;
+  transition: .4s;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 75px solid #f8c5d8;
+  transform-origin: top;
+  transition: .5s;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "♡";
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  font-size: 35px;
+  color: white;
+  z-index: 4;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.tap-label {
+  color: #bd7193;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+#letterContent {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: 25px auto;
+  padding: 42px 32px;
+  background:
+    radial-gradient(circle at top left, #fff0f5, transparent 35%),
+    #fffdfb;
+  border: 1px solid #edc6d5;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #bd82952b;
+  outline: 1px solid #edc6d5;
+  outline-offset: 7px;
+  text-align: left;
+  line-height: 2;
+  color: #765b65;
+  overflow: hidden;
+}
+
+#letterContent::before {
+  content: "♡";
+  position: absolute;
+  top: 8px;
+  right: 17px;
+  font-size: 30px;
+  color: #e6a3bd;
+}
+
+#letterContent::after {
+  content: "✧";
+  position: absolute;
+  bottom: 8px;
+  left: 17px;
+  font-size: 25px;
+  color: #e6a3bd;
+}
+
+#letterContent.show {
+  display: block;
+  animation: popIn .8s ease;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.letter-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #bd668b;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.letter-subtitle {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b88a9d;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.letter-divider {
+  width: 100%;
+  height: 1px;
+  background: #f0d6df;
+  margin: 22px auto;
+}
+
+.letter-sign {
+  text-align: right;
+  color: #bd668b;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-top: 28px;
+}
+
+.letter-highlight {
+  color: #bd668b;
+  font-weight: 700;
+}
+
+.letter-opening {
+  text-align: center;
+}
+
+.letter-opening p {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.letter-opening iframe {
+  display: block;
+  margin: 12px auto;
+  border: none;
+  max-width: 100%;
+}
+
+/* CENTER EVERYTHING AFTER LETTER OPENS */
+
+#letterPage.letter-opened {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+#letterPage.letter-opened > h1,
+#letterPage.letter-opened > p {
+  text-align: center;
+}
+
+#letterContent.show {
+  margin: 25px auto;
+}
+
+#letterNext {
+  display: block;
+  margin: 20px auto 0;
+}
+
+@media (max-width: 450px) {
+  #letterContent {
+    padding: 35px 22px;
+  }
+
+  .letter-title {
+    font-size: 25px;
+  }
+}
+
+/* CAKE */
+
+.cake-area {
+  margin: 65px auto 45px;
+  position: relative;
+  width: 280px;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cake {
+  position: relative;
+  width: 230px;
+  height: 125px;
+  background: linear-gradient(145deg, #f8b8d0, #e98eaf);
+  border-radius: 15px 15px 22px 22px;
+  box-shadow:
+    inset -12px 0 15px #d8759a,
+    inset 10px 0 15px #ffd5e3,
+    0 15px 20px #d98ca633;
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: -9px;
+  width: 248px;
+  height: 38px;
+  background: #fff4f5;
+  border-radius: 50%;
+  box-shadow: 0 7px 0 #f3c4d5;
+}
+
+.cake::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 4px;
+  width: 222px;
+  height: 34px;
+  background:
+    radial-gradient(ellipse at 10% 0%, #fff4f5 0 15px, transparent 16px),
+    radial-gradient(ellipse at 30% 0%, #fff4f5 0 13px, transparent 14px),
+    radial-gradient(ellipse at 52% 0%, #fff4f5 0 16px, transparent 17px),
+    radial-gradient(ellipse at 75% 0%, #fff4f5 0 14px, transparent 15px),
+    radial-gradient(ellipse at 95% 0%, #fff4f5 0 13px, transparent 14px);
+  border-radius: 50%;
+}
+
+.cake-decoration {
+  position: absolute;
+  z-index: 4;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 25px;
+  letter-spacing: 7px;
+}
+
+.candles {
+  position: absolute;
+  top: -75px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  z-index: 5;
+}
+
+.candle {
+  width: 12px;
+  height: 57px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 6px,
+    #ed91b2 6px,
+    #ed91b2 12px
+  );
+  position: relative;
+  box-shadow: 2px 2px 5px #a85a7822;
+}
+
+.flame {
+  position: absolute;
+  top: -25px;
+  left: -3px;
+  width: 18px;
+  height: 25px;
+  background: linear-gradient(#fff3a1, #ffae32, #ff7b25);
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ffc34f, 0 0 25px #ffbd4b88;
+  transform-origin: bottom;
+  animation: flicker .5s infinite alternate;
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-5deg) scale(1); }
+  to { transform: rotate(5deg) scale(1.13); }
+}
+
+/* BLACKOUT PAGE */
+
+#blackoutPage {
+  background: black;
+  color: white;
+}
+
+#blackoutPage h1 {
+  color: white;
+}
+
+/* HACKING PAGE */
+
+#hackingPage {
+  background: #050505;
+  color: #35ff78;
+  font-family: monospace;
+}
+
+#hackingPage h1 {
+  color: #35ff78;
+  font-family: monospace;
+}
+
+.progress-track {
+  width: 90%;
+  max-width: 400px;
+  height: 18px;
+  border: 1px solid #35ff78;
+  margin: 25px auto;
+  padding: 2px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: #35ff78;
+  transition: width .1s;
+}
+
+#hackReveal {
+  display: none;
+  line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section class="page active" id="welcomePage">
+  <h1>HEY YOUUU!! 🎀</h1>
+
+  <p>uh oh... someone's getting all the attention today 👀🎀</p>
+  <p>Is that someone YOU? 👀</p>
+
+  <div class="welcome-buttons">
+    <button onclick="goTo('letterPage')">YESSS!! 💗</button>
+    <button class="secondary" id="noBtn" onclick="wrong()" onmouseover="moveNo()">NO 😭</button>
+  </div>
+
+  <div class="speed-area">
+    <p><b>choose your chaos level:</b></p>
+    <select id="speedSelect" onchange="changeSpeed()">
+      <option value="slow">Slow</option>
+      <option value="normal">Normal</option>
+      <option value="chaotic">Chaotic</option>
+    </select>
+    <p id="speedDescription">Slow mode: take your time and enjoy everything ♡</p>
+  </div>
+</section>
+
+<!-- FAHHHH POPUP -->
+
+<div id="fahhhPopup">
+  <div class="popup-box">
+    <h2>WRONG ANSWER. 🚨</h2>
+    <p>GIRL, WHO GAVE YOU PERMISSION?</p>
+    <p>I'M CALLING YOUR MOM. 😭</p>
+
+    <iframe width="110" height="200"
+      src="https://www.myinstants.com/instant/fahhh-42300/embed/"
+      scrolling="no" title="FAHHHH meme sound"></iframe>
+
+    <br>
+    <button onclick="closeFahhh()">OKAY OKAY 😭</button>
+  </div>
+</div>
+
+<!-- LETTER PAGE -->
+
+<section class="page" id="letterPage">
+  <h1>A LITTLE GIFT FOR YOU ♡</h1>
+  <p>you have a letter waiting...</p>
+
+  <div class="envelope-area" id="envelopeArea" onclick="tapEnvelope()" role="button" tabindex="0">
+    <div class="envelope" id="envelope"></div>
+    <div class="tap-label" id="tapLabel">TAP TAP TAP TO OPEN 💌</div>
+  </div>
+
+  <div id="letterContent">
+
+    <div class="letter-title">for my dearest bob ♡</div>
+    <div class="letter-subtitle">a little birthday letter · 𐙚</div>
+
+    <div class="letter-divider"></div>
+
+    <div class="letter-opening">
+      <p>dear mommy... oops, bob ♡</p>
+
+      <p style="color:#bd668b; font-weight:800; font-size:19px;">
+        HAPPY BIRTHDAY, BOOBIES! 🎀
+      </p>
+
+      <iframe width="110" height="200"
+        src="https://www.myinstants.com/instant/anime-girl-voice-16594/embed/"
+        scrolling="no" title="Anime Girl Voice"></iframe>
+
+      <p class="small-text">a tiny birthday soundtrack ♡</p>
+    </div>
+
+    <div class="letter-divider"></div>
+
+    <p>it's actually funny how we haven't known each other for that long, yet you've somehow become a little part of my chaos. ♡</p>
+
+    <p>i hope your day is filled with cake, love, silly moments and endless smiles. may all your wishes come true, and may life bring you everything your heart wants.</p>
+
+    <p>also, may you get an absolutely ridiculous amount of money. <span class="letter-highlight">WE NEED YOU RICHHHH. 💸</span></p>
+
+    <p>stay your adorable little self, keep being silly, and never stop making life a little more entertaining.</p>
+
+    <p style="text-align:center; color:#bd668b; font-weight:700;">
+      NOW GO EAT SOME CAKE, YOU DESERVE IT. 😭
+    </p>
+
+    <div class="letter-divider"></div>
+
+    <p class="letter-sign">with love,<br>zoe 🎀</p>
+
+  </div>
+
+  <button id="letterNext" style="display:none;" onclick="goTo('cakePage')">
+    NEXTTT 💗
+  </button>
+</section>
+
+<!-- CAKE PAGE -->
+
+<section class="page" id="cakePage">
+  <h1>MAKE A WISH, BOB!! 🎂</h1>
+
+  <p>because obviously you deserve a whole cake 😭</p>
+
+  <p>🎶 YOUR VERY SPECIAL BIRTHDAY SONG 🎶</p>
+  <p class="small-text">tap play and prepare yourself 😭</p>
+
+  <iframe width="110" height="200"
+    src="https://www.myinstants.com/instant/happy-birthday-del-temu-84577/embed/"
+    scrolling="no" title="Happy Birthday del Temu"></iframe>
+
+  <div class="cake-area">
+    <div class="cake">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="cake-decoration">♡ ✧ ♡</div>
+    </div>
+  </div>
+
+  <p id="countdownText">ready to make a wish?</p>
+
+  <button id="countdownButton" onclick="startCountdown()">
+    START COUNTDOWN 🎀
+  </button>
+
+  <button id="blowButton" style="display:none;" onclick="blowCandles()">
+    BLOW THE CANDLES!! 💨
+  </button>
+</section>
+
+<!-- BLACKOUT PAGE -->
+
+<section class="page" id="blackoutPage">
+  <h1>🥲</h1>
+  <h2>WAIT...</h2>
+  <p>YOU THOUGHT THAT WAS IT? 💀</p>
+  <p>GIRL, PLEASE. 😭</p>
+
+  <button onclick="goTo('hackingPage')">CONTINUE 👀</button>
+</section>
+
+<!-- HACKING PAGE -->
+
+<section class="page" id="hackingPage">
+  <h1>⚠️ SYSTEM BREACH ⚠️</h1>
+
+  <p>BOB HAS BEEN HACKED.</p>
+  <p>ACCESSING SECRET FILES...</p>
+  <p>Downloading birthday girl data...</p>
+
+  <div class="progress-track">
+    <div id="progressBar"></div>
+  </div>
+
+  <p id="progressText">0%</p>
+
+  <div id="hackReveal">
+    <h2>HAHAHA GOT YOU. 😭</h2>
+    <p>YOUR ONLY CRIME IS BEING TOO SILLY.</p>
+    <p>— hacker zoe 🎀</p>
+    <h1>💗💀🎀</h1>
+  </div>
+</section>
+
+<script>
+let tapCount = 0;
+let countdownRunning = false;
+let countdownInterval;
+let hackInterval;
+
+let speed = "slow";
+
+function goTo(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  if (pageId === "hackingPage") {
+    startHacking();
+  }
+}
+
+function changeSpeed() {
+  speed = document.getElementById("speedSelect").value;
+
+  const descriptions = {
+    slow: "Slow mode: take your time and enjoy everything ♡",
+    normal: "Normal mode: a little faster, still readable!",
+    chaotic: "Chaotic mode: GOOD LUCK BESTIE 💀"
+  };
+
+  document.getElementById("speedDescription").textContent =
+    descriptions[speed];
+}
+
+function moveNo() {
+  const button = document.getElementById("noBtn");
+
+  const maxX = Math.max(0, window.innerWidth - button.offsetWidth - 20);
+  const maxY = Math.max(0, window.innerHeight - button.offsetHeight - 20);
+
+  button.style.position = "fixed";
+  button.style.left = Math.random() * maxX + "px";
+  button.style.top = Math.random() * maxY + "px";
+  button.style.zIndex = "10";
+}
+
+function wrong() {
+  document.getElementById("fahhhPopup").style.display = "flex";
+}
+
+function closeFahhh() {
+  document.getElementById("fahhhPopup").style.display = "none";
+}
+
+function tapEnvelope() {
+  if (tapCount >= 3) return;
+
+  tapCount++;
+
+  const label = document.getElementById("tapLabel");
+  const envelope = document.getElementById("envelope");
+
+  if (tapCount === 1) {
+    label.textContent = "ONE MORE TAPPP 💗";
+  }
+
+  if (tapCount === 2) {
+    label.textContent = "JUST ONE MORE!! 😭";
+  }
+
+  if (tapCount === 3) {
+    label.textContent = "OPENING YOUR LETTER... ♡";
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+      document.getElementById("envelopeArea").style.display = "none";
+
+      document.getElementById("letterPage").classList.add("letter-opened");
+
+      document.getElementById("letterContent").classList.add("show");
+
+      document.getElementById("letterNext").style.display = "block";
+    }, 750);
+  }
+}
+
+document.getElementById("envelopeArea").addEventListener("keydown", function(event) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    tapEnvelope();
+  }
+});
+
+function startCountdown() {
+  if (countdownRunning) return;
+
+  countdownRunning = true;
+
+  const button = document.getElementById("countdownButton");
+  const text = document.getElementById("countdownText");
+  const blowButton = document.getElementById("blowButton");
+
+  button.style.display = "none";
+
+  let seconds = {
+    slow: 15,
+    normal: 10,
+    chaotic: 5
+  }[speed];
+
+  text.textContent = seconds;
+
+  countdownInterval = setInterval(() => {
+    seconds--;
+
+    if (seconds > 0) {
+      text.textContent = seconds;
+    } else {
+      clearInterval(countdownInterval);
+      text.textContent = "MAKE A WISHHHH!! 💗";
+      blowButton.style.display = "inline-block";
+    }
+  }, 1000);
+}
+
+function blowCandles() {
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.classList.add("off");
+  });
+
+  document.getElementById("blowButton").style.display = "none";
+  document.getElementById("countdownText").textContent = "WISH GRANTED!! 🎀";
+
+  setTimeout(() => {
+    goTo("blackoutPage");
+  }, 1200);
+}
+
+function startHacking() {
+  clearInterval(hackInterval);
+
+  let progress = 0;
+
+  const bar = document.getElementById("progressBar");
+  const text = document.getElementById("progressText");
+  const reveal = document.getElementById("hackReveal");
+
+  bar.style.width = "0%";
+  text.textContent = "0%";
+  reveal.style.display = "none";
+
+  hackInterval = setInterval(() => {
+    progress++;
+
+    bar.style.width = progress + "%";
+    text.textContent = progress + "%";
+
+    if (progress >= 99) {
+      clearInterval(hackInterval);
+      reveal.style.display = "block";
+    }
+  }, 55);
+}
+</script>
+
+</body>
+</html>
